@@ -9,6 +9,8 @@ const criarRecadoSchema = z.object({
   nome: z.string().min(2, 'O nome deve ter no mínimo 2 caracteres').max(100, 'Nome muito longo'),
   mensagem: z.string().min(5, 'A mensagem deve ter no mínimo 5 caracteres').max(500, 'Mensagem muito longa'),
   urgente: z.boolean().optional(),
+  cor: z.string().regex(/^#([A-Fa-f0-9]{3}){1,2}$/, 'Cor inválida').optional(),
+  emoji: z.string().max(10, 'Emoji muito longo').optional(),
 });
 
 export class RecadoController {
@@ -22,7 +24,9 @@ export class RecadoController {
       const novoRecado = await recadoService.criarRecado(
         dadosValidados.nome, 
         dadosValidados.mensagem,
-        dadosValidados.urgente
+        dadosValidados.urgente,
+        dadosValidados.cor,
+        dadosValidados.emoji
       );
       
       console.log('[DEBUG] Recado criado:', novoRecado);

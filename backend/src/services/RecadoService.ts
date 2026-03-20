@@ -5,10 +5,12 @@ export class RecadoService {
   /**
    * Cria um novo recado no mural após sanitizar o conteúdo.
    */
-  async criarRecado(nome: string, mensagem: string, urgente: boolean = false) {
+  async criarRecado(nome: string, mensagem: string, urgente: boolean = false, cor?: string, emoji?: string) {
     // Sanitizar entradas para prevenir XSS
     const nomeSanitizado = xss(nome.trim());
     const mensagemSanitizada = xss(mensagem.trim());
+    const corSanitizada = cor ? xss(cor.trim()) : undefined;
+    const emojiSanitizado = emoji ? xss(emoji.trim()) : undefined;
 
     if (!nomeSanitizado || !mensagemSanitizada) {
       throw new Error('Nome ou mensagem não podem ser vazios.');
@@ -19,6 +21,8 @@ export class RecadoService {
         nome: nomeSanitizado,
         mensagem: mensagemSanitizada,
         urgente,
+        cor: corSanitizada,
+        emoji: emojiSanitizado,
       },
     });
 
