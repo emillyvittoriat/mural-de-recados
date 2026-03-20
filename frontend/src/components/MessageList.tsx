@@ -1,5 +1,5 @@
 import type { Recado } from '../services/api';
-import { format, parseISO } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Notebook, Trash2 } from 'lucide-react';
 
@@ -30,47 +30,47 @@ export function MessageList({ recados, isLoading, onDelete }: Props) {
     );
   }
 
-  const getInitials = (name: string) => {
-    return name.trim().charAt(0).toUpperCase();
-  };
-
   return (
-    <div className="recados-grid">
-      {recados.map((recado) => {
-        const colorIndex = (recado.id % 6) + 1;
-        return (
-          <div key={recado.id} className={`postit-card postit-color-${colorIndex}`}>
-            <div className="card-header">
-              <div className="author-info">
-                <div className="avatar">
-                  {getInitials(recado.nome)}
-                </div>
-                <div className="author-meta">
-                  <span className="author-name">{recado.nome}</span>
-                  <span className="card-date">
-                    {format(parseISO(recado.data), "d/MM 'às' HH:mm", { locale: ptBR })}
-                  </span>
-                </div>
+    <div className="message-grid">
+      {recados.map((recado) => (
+        <div
+          key={recado.id}
+          className="message-card"
+          style={{ backgroundColor: recado.cor || '#fff9c4' }}
+        >
+
+          <div className="card-header">
+            <div className="author-info">
+              <div className="avatar">
+                {recado.nome.charAt(0).toUpperCase()}
               </div>
-              <div className="card-actions">
-                {recado.urgente && (
-                  <span className="urgent-mini-badge" title="Urgente!">⚠️</span>
-                )}
-                <button 
-                  className="card-delete-btn" 
-                  onClick={() => onDelete(recado.id)}
-                  title="Excluir"
-                >
-                  <Trash2 size={14} />
-                </button>
+              <div className="author-meta">
+                <span className="author-name">{recado.nome}</span>
+                <span className="card-date">
+                  {formatDistanceToNow(new Date(recado.data), { addSuffix: true, locale: ptBR })}
+                </span>
               </div>
             </div>
-            <div className="card-content">
-              {recado.mensagem}
+
+            <div className="card-actions">
+              {recado.urgente && (
+                <span className="urgent-mini-badge" title="Urgente!">⚠️</span>
+              )}
+              <button
+                className="card-delete-btn"
+                onClick={() => onDelete(recado.id)}
+                title="Excluir recado"
+              >
+                <Trash2 size={16} />
+              </button>
             </div>
           </div>
-        );
-      })}
+
+          <div className="card-content">
+            {recado.mensagem}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

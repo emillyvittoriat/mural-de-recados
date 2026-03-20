@@ -12,6 +12,8 @@ export interface Recado {
   mensagem: string;
   data: string;
   urgente: boolean;
+  cor?: string;
+  emoji?: string;
 }
 
 export const getRecados = async (): Promise<Recado[]> => {
@@ -19,7 +21,7 @@ export const getRecados = async (): Promise<Recado[]> => {
   return response.data.recados || [];
 };
 
-export const createRecado = async (dados: { nome: string; mensagem: string; urgente?: boolean }): Promise<Recado> => {
+export const createRecado = async (dados: { nome: string; mensagem: string; urgente?: boolean; cor?: string; emoji?: string }): Promise<Recado> => {
   const response = await api.post('/recados', dados);
   return response.data.recado;
 };
